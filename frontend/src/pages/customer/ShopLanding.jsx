@@ -97,7 +97,7 @@ export default function ShopLanding() {
   }
 
   return (
-    <div className="bg-bg min-h-screen" style={{ paddingBottom: totalItems > 0 ? 110 : 32 }}>
+    <div className="bg-neutral-50 min-h-screen" style={{ paddingBottom: totalItems > 0 ? 120 : 32 }}>
       
       {/* Premium Hero Header */}
       <HeroHeader shop={shop} search={search} setSearch={setSearch} />
@@ -105,14 +105,10 @@ export default function ShopLanding() {
       {/* ── Category Tabs ── */}
       {!search && menu.length > 0 && (
         <div
-          className="px-4 py-3 overflow-x-auto scrollbar-hide"
+          className="px-6 py-4 overflow-x-auto scrollbar-hide sticky top-0 z-40"
           style={{
-            background: 'var(--bg)',
-            position: 'sticky',
-            top: '0',
-            zIndex: 40,
-            borderBottom: '1px solid var(--border)',
-            borderBottomColor: 'rgba(0,0,0,0.05)'
+            background: '#fff',
+            borderBottom: '1px solid #E5E7EB',
           }}
         >
           <div className="flex gap-2 w-max">
@@ -122,7 +118,7 @@ export default function ShopLanding() {
                 <button
                   key={cat.id}
                   onClick={() => scrollToCategory(cat.id)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap shadow-sm"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap shadow-sm"
                   style={
                     active
                       ? { background: 'var(--shop-primary)', color: '#fff' }
@@ -138,7 +134,7 @@ export default function ShopLanding() {
       )}
 
       {/* Menu Categories */}
-      <div className="space-y-8 mt-4">
+      <div className="space-y-10 mt-6 px-6">
         {menuLoading ? (
           <div>
             <CategorySection title="Loading Menu..." count={0}>
@@ -149,9 +145,9 @@ export default function ShopLanding() {
             </CategorySection>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 px-5">
-            <div className="text-[48px] mb-4">🔍</div>
-            <p className="text-neutral-500 text-[15px] font-medium">
+          <div className="text-center py-24 px-6">
+            <div className="text-[56px] mb-4">🔍</div>
+            <p className="text-neutral-500 text-base font-semibold">
               {search ? `No items found for "${search}"` : 'No menu items available.'}
             </p>
           </div>

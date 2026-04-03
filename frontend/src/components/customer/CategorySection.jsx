@@ -1,10 +1,10 @@
 export default function CategorySection({ title, count, children }) {
   return (
-    <section className="mb-6">
-      <div className="flex items-end justify-between px-5 mb-3.5">
-        <h3 className="font-display font-bold text-[19px] tracking-tight text-neutral-800">
+    <section className="mb-8">
+      <div className="flex items-end justify-between px-6 mb-4">
+        <h3 className="font-display font-black text-[22px] tracking-tight text-neutral-900">
           {title}
-          {count !== undefined && <span className="ml-2 text-sm font-medium text-neutral-400">({count})</span>}
+          {count !== undefined && <span className="ml-3 text-sm font-semibold text-neutral-400 inline-block">({count})</span>}
         </h3>
       </div>
       {children}
