@@ -33,45 +33,44 @@ export default function OrderConfirmed() {
       style={{ background: '#F8FAFC', paddingBottom: 32 }}
     >
       {/* Top section */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 text-center">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
         {/* Success circle */}
         <div
-          className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
+          className="w-24 h-24 rounded-full flex items-center justify-center mb-8 shadow-lg"
           style={{ background: '#ECFDF5' }}
         >
-          <CheckCircle size={42} style={{ color: '#10B981' }} strokeWidth={1.8} />
+          <CheckCircle size={52} style={{ color: '#10B981' }} strokeWidth={1.5} />
         </div>
 
-        <h1 className="font-display font-bold text-2xl mb-2" style={{ color: '#1F2937' }}>
+        <h1 className="font-display font-black text-3xl mb-3 text-neutral-900">
           Order Placed! 🎉
         </h1>
-        <p className="text-sm" style={{ color: '#6B7280' }}>
+        <p className="text-base text-neutral-600 font-medium mb-10">
           Show your token number when collecting your order.
         </p>
 
-        {/* Token number — the star of the show */}
+        {/* Token number — premium presentation */}
         <div
-          className="w-full max-w-xs mt-8 py-8 rounded-3xl flex flex-col items-center"
-          style={{ background: '#fff', border: `2px solid var(--shop-primary)`, boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}
+          className="w-full max-w-xs py-10 rounded-3xl flex flex-col items-center shadow-lg"
+          style={{ background: '#fff', border: `3px solid var(--shop-primary)` }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#9CA3AF' }}>
+          <p className="text-xs font-black uppercase tracking-widest mb-3 text-neutral-500">
             Token Number
           </p>
           <p
             className="font-display font-black leading-none"
-            style={{ fontSize: 88, color: 'var(--shop-primary)' }}
+            style={{ fontSize: 96, color: 'var(--shop-primary)' }}
           >
             #{String(order?.token_number ?? 0).padStart(3, '0')}
           </p>
-          <p className="font-semibold mt-2 text-sm" style={{ color: '#1F2937' }}>
+          <p className="font-bold mt-4 text-base text-neutral-900">
             {order?.customer_name}
           </p>
         </div>
 
         {/* Quick summary */}
         <div
-          className="w-full max-w-xs mt-4 rounded-2xl overflow-hidden"
-          style={{ background: '#fff', border: '1px solid #E5E7EB' }}
+          className="w-full max-w-xs mt-6 rounded-2xl overflow-hidden bg-white border border-neutral-100"
         >
           {[
             ['Payment', order?.payment_method === 'counter' ? 'Pay at Counter' : '✅ Paid Online'],
@@ -80,11 +79,11 @@ export default function OrderConfirmed() {
           ].map(([label, value], idx, arr) => (
             <div
               key={label}
-              className="flex justify-between items-center px-4 py-3 text-sm"
+              className="flex justify-between items-center px-5 py-3.5 text-sm font-medium"
               style={idx < arr.length - 1 ? { borderBottom: '1px solid #F3F4F6' } : {}}
             >
-              <span style={{ color: '#6B7280' }}>{label}</span>
-              <span className="font-semibold" style={{ color: '#1F2937' }}>{value}</span>
+              <span className="text-neutral-600">{label}</span>
+              <span className="font-bold text-neutral-900">{value}</span>
             </div>
           ))}
         </div>
@@ -94,16 +93,15 @@ export default function OrderConfirmed() {
       <div className="px-6 space-y-3">
         <button
           onClick={() => navigate(`/${slug}/track/${orderId}`)}
-          className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-sm"
+          className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95"
           style={{ background: '#1F2937' }}
         >
-          <Clock size={17} />
+          <Clock size={18} strokeWidth={2} />
           Track My Order
         </button>
         <button
           onClick={() => navigate(`/${slug}`)}
-          className="w-full py-3 rounded-2xl font-semibold text-sm"
-          style={{ color: '#6B7280', background: '#fff', border: '1px solid #E5E7EB' }}
+          className="w-full py-3.5 rounded-2xl font-bold text-base text-neutral-600 bg-white border border-neutral-200 hover:border-neutral-300 transition-all active:scale-95"
         >
           Back to Menu
         </button>
