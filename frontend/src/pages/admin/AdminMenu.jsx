@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Pencil, Trash2, Eye, EyeOff, Tag, ChevronDown, ChevronRight } from 'lucide-react';
 import {
   getAdminMenu, getAdminCategories, createMenuItem, updateMenuItem,
@@ -11,6 +12,7 @@ import toast from 'react-hot-toast';
 function fmt(n) { return `₹${Number(n).toFixed(0)}`; }
 
 function ItemForm({ item, categories, onSave, onClose }) {
+  const queryClient = useQueryClient();
   const [form, setForm] = useState({
     name: item?.name || '',
     description: item?.description || '',
@@ -19,19 +21,36 @@ function ItemForm({ item, categories, onSave, onClose }) {
     image_url: item?.image_url || '',
     is_available: item?.is_available ?? true,
   });
-  const [saving, setSaving] = useState(false);
 
-  const handleSave = async () => {
-    if (!form.name || !form.price || !form.category_id) return toast.error('Name, price and category required');
-    setSaving(true);
-    try {
-      const payload = { ...form, price: Number(form.price) };
-      if (item?.id) await updateMenuItem(item.id, payload);
-      else await createMenuItem(payload);
+  const mutation = useMutation({
+    mutationFn: async (payload) => {
+      if (item?.id) return await updateMenuItem(item.id, payload);
+      return await createMenuItem(payload);
+    },
+    onSuccess: () => {
       toast.success(`Item ${item?.id ? 'updated' : 'created'}!`);
+      // Invalidate menu completely to trigger background refetch
+      queryClient.invalidateQueries({ queryKey: ['adminMenu'] });
       onSave();
-    } catch (err) { toast.error(err.response?.data?.message || 'Failed'); }
-    finally { setSaving(false); }
+    },
+    onError: (err) => {
+      toast.error(err.response?.data?.message || 'Failed to save item');
+    }
+  });
+
+  const handleSave = () => {
+    if (!form.name || !form.price || !form.category_id) return toast.error('Name, price and category required');
+    
+    // Zod backend validation fails if an empty string is passed to `.url().optional().nullable()`.
+    // We sanitize empty strings to null.
+    const payload = {
+      ...form,
+      price: Number(form.price),
+      image_url: form.image_url.trim() || null,
+      description: form.description.trim() || null,
+    };
+    
+    mutation.mutate(payload);
   };
 
   return (
@@ -64,8 +83,8 @@ function ItemForm({ item, categories, onSave, onClose }) {
       </label>
       <div className="flex gap-2 pt-2">
         <button onClick={onClose} className="btn btn-secondary flex-1">Cancel</button>
-        <button onClick={handleSave} disabled={saving} className="btn btn-primary flex-1">
-          {saving && <Spinner size={14} />} {saving ? 'Saving…' : 'Save Item'}
+        <button onClick={handleSave} disabled={mutation.isPending} className="btn btn-primary flex-1">
+          {mutation.isPending && <Spinner size={14} />} {mutation.isPending ? 'Saving…' : 'Save Item'}
         </button>
       </div>
     </div>
@@ -73,54 +92,77 @@ function ItemForm({ item, categories, onSave, onClose }) {
 }
 
 export default function AdminMenu() {
-  const [menu, setMenu] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [editItem, setEditItem] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [expanded, setExpanded] = useState({});
   const [newCat, setNewCat] = useState('');
-  const [addingCat, setAddingCat] = useState(false);
 
-  const load = useCallback(async () => {
-    const [m, c] = await Promise.all([getAdminMenu(), getAdminCategories()]);
-    setMenu(m);
-    setCategories(c);
-    // Expand first category by default
-    if (m.length > 0 && Object.keys(expanded).length === 0) {
-      setExpanded({ [m[0].id]: true });
+  // 1. Fetch Categories using React Query
+  const { data: categories = [], isLoading: catsLoading } = useQuery({
+    queryKey: ['adminCategories'],
+    queryFn: getAdminCategories,
+  });
+
+  // 2. Fetch Menu using React Query
+  const { data: menu = [], isLoading: menuLoading } = useQuery({
+    queryKey: ['adminMenu'],
+    queryFn: getAdminMenu,
+  });
+
+  // Automatically expand the first category on initial load safely
+  useEffect(() => {
+    if (menu.length > 0 && Object.keys(expanded).length === 0) {
+      setExpanded({ [menu[0].id]: true });
     }
-    setLoading(false);
-  }, []);
+  }, [menu, expanded]);
 
-  useEffect(() => { load(); }, [load]);
+  // Loading state
+  const loading = catsLoading || menuLoading;
 
-  const handleDelete = async (id) => {
-    if (!confirm('Delete this item?')) return;
-    try {
-      await deleteMenuItem(id);
+  // --- Mutations ---
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteMenuItem,
+    onSuccess: () => {
       toast.success('Deleted');
-      load();
-    } catch { toast.error('Failed to delete'); }
-  };
+      queryClient.invalidateQueries({ queryKey: ['adminMenu'] });
+    },
+    onError: () => toast.error('Failed to delete item')
+  });
 
-  const handleToggleAvail = async (item) => {
-    try {
-      await updateMenuItem(item.id, { is_available: !item.is_available });
-      load();
-    } catch { toast.error('Failed'); }
-  };
+  const toggleAvailMutation = useMutation({
+    mutationFn: (item) => updateMenuItem(item.id, { is_available: !item.is_available }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['adminMenu'] });
+    },
+    onError: () => toast.error('Failed to update availability')
+  });
 
-  const handleAddCategory = async () => {
-    if (!newCat.trim()) return;
-    setAddingCat(true);
-    try {
-      await createCategory({ name: newCat.trim(), display_order: categories.length + 1 });
-      setNewCat('');
-      load();
+  const categoryMutation = useMutation({
+    mutationFn: (name) => createCategory({ name, display_order: categories.length + 1 }),
+    onSuccess: () => {
       toast.success('Category added');
-    } catch { toast.error('Failed to add category'); }
-    finally { setAddingCat(false); }
+      setNewCat('');
+      queryClient.invalidateQueries({ queryKey: ['adminCategories'] });
+    },
+    onError: () => toast.error('Failed to add category')
+  });
+
+  // --- Handlers ---
+
+  const handleDelete = (id) => {
+    if (!confirm('Delete this item?')) return;
+    deleteMutation.mutate(id);
+  };
+
+  const handleToggleAvail = (item) => {
+    toggleAvailMutation.mutate(item);
+  };
+
+  const handleAddCategory = () => {
+    if (!newCat.trim()) return;
+    categoryMutation.mutate(newCat.trim());
   };
 
   const toggleExpand = (id) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -148,8 +190,8 @@ export default function AdminMenu() {
           className="input flex-1"
           style={{ background: 'var(--surface-2)' }}
         />
-        <button onClick={handleAddCategory} disabled={addingCat || !newCat.trim()} className="btn btn-secondary btn-sm">
-          {addingCat ? <Spinner size={13} /> : 'Add'}
+        <button onClick={handleAddCategory} disabled={categoryMutation.isPending || !newCat.trim()} className="btn btn-secondary btn-sm">
+          {categoryMutation.isPending ? <Spinner size={13} /> : 'Add'}
         </button>
       </div>
 
@@ -204,13 +246,13 @@ export default function AdminMenu() {
                           <div className="font-semibold text-sm mt-0.5" style={{ color: 'var(--shop-primary)' }}>{fmt(item.price)}</div>
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
-                          <button onClick={() => handleToggleAvail(item)} className="btn btn-ghost btn-sm p-1.5">
+                          <button onClick={() => handleToggleAvail(item)} disabled={toggleAvailMutation.isPending} className="btn btn-ghost btn-sm p-1.5">
                             {item.is_available ? <Eye size={15} style={{ color: 'var(--success)' }} /> : <EyeOff size={15} style={{ color: 'var(--text-light)' }} />}
                           </button>
                           <button onClick={() => { setEditItem(item); setShowForm(true); }} className="btn btn-ghost btn-sm p-1.5">
                             <Pencil size={14} style={{ color: 'var(--info)' }} />
                           </button>
-                          <button onClick={() => handleDelete(item.id)} className="btn btn-ghost btn-sm p-1.5">
+                          <button onClick={() => handleDelete(item.id)} disabled={deleteMutation.isPending} className="btn btn-ghost btn-sm p-1.5">
                             <Trash2 size={14} style={{ color: 'var(--error)' }} />
                           </button>
                         </div>
@@ -229,7 +271,7 @@ export default function AdminMenu() {
         <ItemForm
           item={editItem}
           categories={categories}
-          onSave={() => { setShowForm(false); load(); }}
+          onSave={() => { setShowForm(false); }}
           onClose={() => setShowForm(false)}
         />
       </Modal>

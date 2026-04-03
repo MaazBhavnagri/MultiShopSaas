@@ -22,14 +22,31 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle auth errors globally
+// Handle auth errors and implement 429 retry globally
 api.interceptors.response.use(
   (res) => res,
-  (err) => {
+  async (err) => {
+    // 401 Auth Error
     if (err.response?.status === 401 && window.location.pathname.startsWith('/admin')) {
       localStorage.removeItem('admin_token');
       window.location.href = '/admin/login';
+      return Promise.reject(err);
     }
+
+    // 429 Too Many Requests - Retry Logic
+    if (err.response?.status === 429) {
+      const config = err.config;
+      config._retryCount = config._retryCount || 0;
+      
+      if (config._retryCount < 3) {
+        config._retryCount += 1;
+        // Exponential backoff: 1s, 2s, 4s
+        const backoff = Math.min(1000 * (2 ** (config._retryCount - 1)), 5000);
+        await new Promise((resolve) => setTimeout(resolve, backoff));
+        return api(config); // Retry the request
+      }
+    }
+
     return Promise.reject(err);
   }
 );
