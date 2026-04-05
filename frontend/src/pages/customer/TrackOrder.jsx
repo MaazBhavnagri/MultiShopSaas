@@ -29,7 +29,6 @@ export default function TrackOrder() {
 
   useEffect(() => { fetchOrder().finally(() => setLoading(false)); }, [fetchOrder]);
 
-  // Supabase realtime
   useEffect(() => {
     if (!supabase) return;
     const ch = supabase
@@ -42,7 +41,7 @@ export default function TrackOrder() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#F8FAFC' }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg)' }}>
         <Spinner size={32} />
       </div>
     );
@@ -50,9 +49,9 @@ export default function TrackOrder() {
 
   if (!order) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: '#F8FAFC' }}>
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: 'var(--bg)' }}>
         <div style={{ fontSize: 48 }} className="mb-3">🔍</div>
-        <p style={{ color: '#6B7280' }}>Order not found.</p>
+        <p style={{ color: 'var(--text-muted)' }}>Order not found.</p>
         <button onClick={() => navigate(-1)} className="mt-4 px-5 py-2.5 rounded-xl text-sm font-semibold" style={{ background: '#1F2937', color: '#fff' }}>
           Go Back
         </button>
@@ -67,10 +66,9 @@ export default function TrackOrder() {
   const isCompleted = order.status === 'completed';
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 32 }}>
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 32 }}>
 
-      {/* Token hero */}
-      <div className="text-center px-6 pt-10 pb-8 bg-white border-b border-neutral-100">
+      <div className="text-center px-4 pt-10 pb-8 bg-white border-b border-neutral-100">
         <p className="text-xs font-black uppercase tracking-widest mb-3 text-neutral-500">Your Token</p>
         <p className="font-display font-black leading-none mb-4" style={{ fontSize: 88, color: 'var(--shop-primary)' }}>
           #{String(order.token_number).padStart(3, '0')}
@@ -78,7 +76,6 @@ export default function TrackOrder() {
         <p className="font-bold text-lg mb-3 text-neutral-900">{order.customer_name}</p>
         <StatusBadge status={order.status} />
 
-        {/* Live indicator */}
         <div className="flex items-center justify-center gap-2 mt-4">
           <span
             className="w-2.5 h-2.5 rounded-full inline-block"
@@ -93,15 +90,14 @@ export default function TrackOrder() {
         </div>
       </div>
 
-      <div className="px-6 py-6 space-y-4 max-w-lg mx-auto">
+      <div className="px-4 py-6 space-y-4 max-w-lg mx-auto">
 
-        {/* Queue/Ready card */}
         {!isCancelled && !isCompleted && queueEntry && (
           <div
             className="rounded-2xl p-5 flex items-center gap-4 shadow-sm"
             style={{
-              background: isReady ? '#ECFDF5' : '#fff',
-              border: `1.5px solid ${isReady ? '#10B981' : '#E5E7EB'}`,
+              background: isReady ? '#ECFDF5' : 'var(--surface)',
+              border: `1.5px solid ${isReady ? '#10B981' : 'var(--border)'}`,
             }}
           >
             <div
@@ -126,9 +122,8 @@ export default function TrackOrder() {
           </div>
         )}
 
-        {/* Progress stepper */}
         {!isCancelled && (
-          <div className="rounded-2xl p-5 bg-white border border-neutral-100">
+          <div className="rounded-2xl p-5 bg-white border border-neutral-100 shadow-sm">
             <p className="text-xs font-black uppercase tracking-wider mb-5 text-neutral-500">Order Progress</p>
             {STEPS.map((step, idx) => {
               const Icon = step.icon;
@@ -141,7 +136,7 @@ export default function TrackOrder() {
                     <div
                       className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 font-bold shadow-sm"
                       style={{
-                        background: isDone ? '#ECFDF5' : isActive ? 'var(--shop-primary-12)' : '#F3F4F6',
+                        background: isDone ? '#ECFDF5' : isActive ? 'var(--shop-primary-12)' : 'var(--surface-2)',
                         color: isDone ? '#10B981' : isActive ? 'var(--shop-primary)' : '#D1D5DB',
                       }}
                     >
@@ -150,7 +145,7 @@ export default function TrackOrder() {
                     {!isLast && (
                       <div
                         className="w-0.5 my-1"
-                        style={{ height: 28, background: isDone ? '#10B981' : '#E5E7EB', opacity: isDone ? 0.6 : 1 }}
+                        style={{ height: 28, background: isDone ? '#10B981' : 'var(--border)', opacity: isDone ? 0.6 : 1 }}
                       />
                     )}
                   </div>
@@ -166,17 +161,15 @@ export default function TrackOrder() {
           </div>
         )}
 
-        {/* Cancelled */}
         {isCancelled && (
-          <div className="rounded-2xl p-6 text-center bg-red-50 border-1.5 border-red-200">
+          <div className="rounded-2xl p-6 text-center bg-red-50 border border-red-200">
             <div style={{ fontSize: 40 }} className="mb-3">❌</div>
             <p className="font-bold text-red-600 text-lg">Order Cancelled</p>
             <p className="text-sm mt-2 text-red-500">Please contact the shop for assistance.</p>
           </div>
         )}
 
-        {/* Items summary */}
-        <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
+        <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100 shadow-sm">
           <div className="px-5 pt-4 pb-3 border-b border-neutral-100">
             <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Your Items</p>
           </div>
@@ -189,7 +182,7 @@ export default function TrackOrder() {
                 <span className="font-bold text-neutral-900">{fmt(item.unit_price * item.quantity)}</span>
               </div>
             ))}
-            <div className="h-px bg-neutral-100" />
+            <div className="h-px" style={{ background: 'var(--surface-2)' }} />
             <div className="flex justify-between font-bold pt-1">
               <span className="text-neutral-900">Total</span>
               <span style={{ color: 'var(--shop-primary)' }}>{fmt(order.total_amount)}</span>

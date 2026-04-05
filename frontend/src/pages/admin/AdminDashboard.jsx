@@ -49,8 +49,7 @@ export default function AdminDashboard() {
   const serving = queue.find((q) => q.status === 'serving');
 
   return (
-    <div className="p-8 space-y-8 max-w-6xl mx-auto">
-      {/* Header */}
+    <div className="p-6 space-y-8 max-w-6xl mx-auto">
       <div>
         <h1 className="font-display font-black text-3xl text-neutral-900">
           Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'} 👋
@@ -60,7 +59,6 @@ export default function AdminDashboard() {
         </p>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard label="Today's Revenue"   value={fmt(a.today?.revenue)}    icon={DollarSign}  color="var(--success)"     sub={`${a.today?.orders || 0} orders`} />
         <StatCard label="Total Orders"       value={a.today?.orders || 0}     icon={ShoppingBag} color="var(--info)"        sub={`${a.today?.pending || 0} pending`} />
@@ -69,7 +67,6 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        {/* Recent Orders */}
         <div className="card overflow-hidden hover:shadow-md transition-all">
           <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100 bg-neutral-50">
             <h2 className="font-display font-bold text-lg text-neutral-900">Recent Orders</h2>
@@ -102,7 +99,6 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        {/* Live Queue */}
         <div className="card overflow-hidden hover:shadow-md transition-all">
           <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100 bg-neutral-50">
             <h2 className="font-display font-bold text-lg text-neutral-900">Live Queue</h2>

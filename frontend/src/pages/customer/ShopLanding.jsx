@@ -3,8 +3,6 @@ import { useShop } from '../../context/ShopContext';
 import { getMenu } from '../../services/api';
 import { useCartStore } from '../../store/cartStore';
 import Spinner from '../../components/Spinner';
-
-// Implemented components
 import HeroHeader from '../../components/customer/HeroHeader';
 import CategorySection from '../../components/customer/CategorySection';
 import HorizontalScroll from '../../components/customer/HorizontalScroll';
@@ -13,14 +11,14 @@ import CartBar from '../../components/customer/CartBar';
 
 function SkeletonGrid() {
   return (
-    <div className="flex gap-4 overflow-x-hidden px-5">
+    <div className="flex gap-4 overflow-x-hidden px-4">
       {[...Array(3)].map((_, i) => (
-        <div key={i} className="rounded-[1.25rem] overflow-hidden w-[155px] flex-shrink-0 bg-white border border-neutral-100">
-          <div className="skeleton h-[120px] w-full" />
-          <div className="p-3 space-y-2">
-            <div className="skeleton h-4 w-3/4 rounded" />
-            <div className="skeleton h-3 w-1/2 rounded" />
-            <div className="skeleton h-8 w-full rounded mt-2" />
+        <div key={i} className="rounded-2xl overflow-hidden w-40 flex-shrink-0 bg-white border border-neutral-100 shadow-sm">
+          <div className="skeleton h-40 w-full" />
+          <div className="p-4 space-y-3">
+            <div className="skeleton h-4 w-3/4 rounded-lg" />
+            <div className="skeleton h-3 w-1/2 rounded-lg" />
+            <div className="skeleton h-10 w-full rounded-lg mt-3" />
           </div>
         </div>
       ))}
@@ -66,49 +64,44 @@ export default function ShopLanding() {
         .filter((c) => c.items.length > 0)
     : menu;
 
-  /* ── Loading ── */
   if (shopLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-bg">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg)' }}>
         <Spinner size={32} />
       </div>
     );
   }
 
-  /* ── Not found / Inactive ── */
   if (error || !shop) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-bg">
-        <div className="text-[56px] mb-4">😕</div>
-        <h1 className="font-display font-bold text-xl mb-2 text-neutral-800">Shop not found</h1>
-        <p className="text-neutral-500 text-sm">This link seems incorrect or the shop is not available.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: 'var(--bg)' }}>
+        <div style={{ fontSize: '56px' }} className="mb-4">😕</div>
+        <h1 className="font-display font-bold text-2xl mb-2 text-neutral-900">Shop not found</h1>
+        <p style={{ color: 'var(--text-muted)' }} className="text-sm font-medium">This link seems incorrect or the shop is not available.</p>
       </div>
     );
   }
 
   if (!shop.is_active) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-bg">
-        <div className="text-[56px] mb-4">🔒</div>
-        <h1 className="font-display font-bold text-xl mb-2 text-neutral-800">Temporarily Closed</h1>
-        <p className="text-neutral-500 text-sm">Please check back later.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: 'var(--bg)' }}>
+        <div style={{ fontSize: '56px' }} className="mb-4">🔒</div>
+        <h1 className="font-display font-bold text-2xl mb-2 text-neutral-900">Temporarily Closed</h1>
+        <p style={{ color: 'var(--text-muted)' }} className="text-sm font-medium">Please check back later.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-neutral-50 min-h-screen" style={{ paddingBottom: totalItems > 0 ? 120 : 32 }}>
-      
-      {/* Premium Hero Header */}
+    <div className="min-h-screen" style={{ background: 'var(--bg)', paddingBottom: totalItems > 0 ? '140px' : '32px' }}>
       <HeroHeader shop={shop} search={search} setSearch={setSearch} />
 
-      {/* ── Category Tabs ── */}
       {!search && menu.length > 0 && (
         <div
-          className="px-6 py-4 overflow-x-auto scrollbar-hide sticky top-0 z-40"
+          className="px-4 py-3 overflow-x-auto scrollbar-hide sticky top-0 z-40"
           style={{
-            background: '#fff',
-            borderBottom: '1px solid #E5E7EB',
+            background: 'var(--surface)',
+            borderBottom: '1px solid var(--border)',
           }}
         >
           <div className="flex gap-2 w-max">
@@ -118,11 +111,11 @@ export default function ShopLanding() {
                 <button
                   key={cat.id}
                   onClick={() => scrollToCategory(cat.id)}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap shadow-sm"
+                  className="px-4 py-2 rounded-2xl text-sm font-bold transition-all whitespace-nowrap shadow-sm"
                   style={
                     active
                       ? { background: 'var(--shop-primary)', color: '#fff' }
-                      : { background: 'white', color: '#6B7280', border: '1px solid #F3F4F6' }
+                      : { background: 'var(--surface-2)', color: 'var(--text-muted)', border: '1px solid var(--border)' }
                   }
                 >
                   {cat.name}
@@ -133,8 +126,7 @@ export default function ShopLanding() {
         </div>
       )}
 
-      {/* Menu Categories */}
-      <div className="space-y-10 mt-6 px-6">
+      <div className="space-y-10 mt-6 px-4 pb-4">
         {menuLoading ? (
           <div>
             <CategorySection title="Loading Menu..." count={0}>
@@ -145,9 +137,9 @@ export default function ShopLanding() {
             </CategorySection>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-24 px-6">
-            <div className="text-[56px] mb-4">🔍</div>
-            <p className="text-neutral-500 text-base font-semibold">
+          <div className="text-center py-24 px-4">
+            <div style={{ fontSize: '56px' }} className="mb-4">🔍</div>
+            <p style={{ color: 'var(--text-muted)' }} className="text-base font-semibold">
               {search ? `No items found for "${search}"` : 'No menu items available.'}
             </p>
           </div>
@@ -174,7 +166,6 @@ export default function ShopLanding() {
         )}
       </div>
 
-      {/* Floating Cart */}
       <CartBar totalItems={totalItems} totalAmount={totalAmount} slug={slug} />
     </div>
   );

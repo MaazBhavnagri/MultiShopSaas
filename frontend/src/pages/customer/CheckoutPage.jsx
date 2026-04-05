@@ -30,14 +30,13 @@ function PaymentCard({ option, selected, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(option.value)}
-      className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-left"
+      className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-left bg-white shadow-sm"
       style={{
-        background: '#fff',
-        border: `1.5px solid ${isSelected ? 'var(--shop-primary)' : '#E5E7EB'}`,
+        borderColor: isSelected ? 'var(--shop-primary)' : 'var(--border)',
+        border: `1.5px solid ${isSelected ? 'var(--shop-primary)' : 'var(--border)'}`,
         outline: 'none',
       }}
     >
-      {/* Icon badge */}
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-bold shadow-sm"
         style={{ background: option.color + '15', color: option.color }}
@@ -48,9 +47,8 @@ function PaymentCard({ option, selected, onSelect }) {
         <p className="font-bold text-sm text-neutral-900">{option.label}</p>
         <p className="text-xs text-neutral-500 font-medium mt-0.5">{option.desc}</p>
       </div>
-      {/* Radio dot */}
       <div
-        className="w-5 h-5 rounded-full border-2.5 flex items-center justify-center flex-shrink-0"
+        className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0"
         style={{ borderColor: isSelected ? 'var(--shop-primary)' : '#D1D5DB' }}
       >
         {isSelected && (
@@ -137,18 +135,16 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 140 }}>
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 140 }}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="px-6 pt-6 space-y-5 max-w-xl mx-auto">
+        <div className="px-4 pt-6 space-y-5 max-w-2xl mx-auto">
           <h1 className="font-display font-black text-2xl text-neutral-900">Checkout</h1>
 
-          {/* Delivery Info */}
-          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100 shadow-sm">
+            <div className="px-5 py-4 border-b border-neutral-100" style={{ background: 'var(--surface-2)' }}>
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Your Details</p>
             </div>
             <div className="p-5 space-y-4">
-              {/* Name */}
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-bold mb-2 text-neutral-700 uppercase tracking-wide">
                   <User size={12} /> Full Name
@@ -156,9 +152,9 @@ export default function CheckoutPage() {
                 <input
                   {...register('customer_name')}
                   placeholder="Enter your name"
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border-1.5 border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
+                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
                   style={{
-                    borderColor: errors.customer_name ? '#EF4444' : '#E5E7EB',
+                    borderColor: errors.customer_name ? '#EF4444' : 'var(--border)',
                   }}
                 />
                 {errors.customer_name && (
@@ -167,7 +163,6 @@ export default function CheckoutPage() {
                   </p>
                 )}
               </div>
-              {/* Phone */}
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-bold mb-2 text-neutral-700 uppercase tracking-wide">
                   <Phone size={12} /> Mobile Number
@@ -178,9 +173,9 @@ export default function CheckoutPage() {
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border-1.5 border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
+                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
                   style={{
-                    borderColor: errors.customer_phone ? '#EF4444' : '#E5E7EB',
+                    borderColor: errors.customer_phone ? '#EF4444' : 'var(--border)',
                   }}
                 />
                 {errors.customer_phone && (
@@ -192,9 +187,8 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* Payment Method */}
-          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100 shadow-sm">
+            <div className="px-5 py-4 border-b border-neutral-100" style={{ background: 'var(--surface-2)' }}>
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Payment Method</p>
             </div>
             <div className="p-4 space-y-3">
@@ -206,19 +200,11 @@ export default function CheckoutPage() {
                   onSelect={(v) => setValue('payment_method', v)}
                 />
               ))}
-              <button
-                type="button"
-                className="w-full flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all"
-                style={{ color: 'var(--shop-primary)', background: 'var(--shop-primary-12)' }}
-              >
-                <Plus size={15} /> Add Payment Method
-              </button>
             </div>
           </div>
 
-          {/* Delivery address (pickup note) */}
           <div
-            className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-neutral-100"
+            className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-neutral-100 shadow-sm"
           >
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold shadow-sm"
@@ -234,9 +220,8 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* Order Summary */}
-          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+          <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100 shadow-sm">
+            <div className="px-5 py-4 border-b border-neutral-100" style={{ background: 'var(--surface-2)' }}>
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Order Summary</p>
             </div>
             <div className="p-5 space-y-3">
@@ -248,14 +233,14 @@ export default function CheckoutPage() {
                   <span className="text-neutral-900">{fmt(item.unit_price * item.quantity)}</span>
                 </div>
               ))}
-              <div className="h-px bg-neutral-100" />
+              <div className="h-px" style={{ background: 'var(--surface-2)' }} />
               {[['Sub Total', fmt(subtotal)], ['Tax (5%)', fmt(tax)]].map(([l, v]) => (
                 <div key={l} className="flex justify-between text-sm">
                   <span className="text-neutral-600">{l}</span>
                   <span className="font-semibold text-neutral-900">{v}</span>
                 </div>
               ))}
-              <div className="h-px bg-neutral-100" />
+              <div className="h-px" style={{ background: 'var(--surface-2)' }} />
               <div className="flex justify-between">
                 <span className="font-bold text-sm text-neutral-900">Total Amount</span>
                 <span className="font-black text-base" style={{ color: 'var(--shop-primary)' }}>{fmt(total)}</span>
@@ -264,10 +249,9 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        {/* Pay Now CTA */}
         <div
-          className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom"
-          style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E5E7EB' }}
+          className="fixed bottom-0 left-0 right-0 px-4 py-4 safe-bottom"
+          style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid var(--border)' }}
         >
           <button
             type="submit"

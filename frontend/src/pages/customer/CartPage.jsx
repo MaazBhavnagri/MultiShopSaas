@@ -8,13 +8,10 @@ function CartItem({ item }) {
   const { updateQuantity, removeItem } = useCartStore();
 
   return (
-    <div
-      className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-neutral-100 hover:border-neutral-200 transition-all"
-    >
-      {/* Thumbnail */}
+    <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-neutral-100 hover:border-neutral-200 transition-all shadow-sm">
       <div
         className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center font-bold text-2xl"
-        style={{ background: '#F3F4F6' }}
+        style={{ background: 'var(--surface-2)' }}
       >
         {item.image_url ? (
           <img src={item.image_url} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
@@ -23,7 +20,6 @@ function CartItem({ item }) {
         )}
       </div>
 
-      {/* Info */}
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-sm leading-tight text-neutral-900">{item.name}</p>
         {item.variant && (
@@ -34,7 +30,6 @@ function CartItem({ item }) {
         </p>
       </div>
 
-      {/* Qty controls */}
       <div className="flex items-center gap-2 flex-shrink-0">
         <button
           onClick={() => {
@@ -69,12 +64,13 @@ export default function CartPage() {
   return (
     <div
       className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center"
-      style={{ background: '#F8FAFC' }}
+      style={{ background: 'var(--bg)' }}
     >
       <div
-        className="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 bg-gradient-to-br from-neutral-100 to-neutral-200"
+        className="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 bg-gradient-to-br"
+        style={{ background: 'var(--surface-2)' }}
       >
-        <ShoppingBag size={48} style={{ color: '#9CA3AF' }} />
+        <ShoppingBag size={48} style={{ color: 'var(--text-light)' }} />
       </div>
       <h2 className="font-display font-black text-2xl mb-2 text-neutral-900">
         Your cart is empty
@@ -84,7 +80,7 @@ export default function CartPage() {
       </p>
       <button
         onClick={() => navigate(`/${slug}`)}
-        className="px-8 py-3.5 rounded-xl font-bold text-white text-sm shadow-lg hover:shadow-xl transition-all active:scale-95"
+        className="px-8 py-3.5 rounded-2xl font-bold text-white text-sm shadow-lg hover:shadow-xl transition-all active:scale-95"
         style={{ background: 'var(--shop-primary)' }}
       >
         Browse Menu
@@ -98,30 +94,27 @@ export default function CartPage() {
   const total = subtotal + tax;
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 140 }}>
-      <div className="px-6 pt-6 space-y-4 max-w-xl mx-auto">
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 140 }}>
+      <div className="px-4 pt-6 space-y-4 max-w-2xl mx-auto">
 
         <h1 className="font-display font-black text-2xl text-neutral-900">Your Cart</h1>
 
-        {/* Items */}
         <div className="space-y-3">
           {items.map((item) => (
             <CartItem key={`${item.menu_item_id}_${item.variant}`} item={item} />
           ))}
         </div>
 
-        {/* Add more */}
         <button
           onClick={() => navigate(`/${slug}`)}
           className="w-full py-3.5 rounded-2xl text-sm font-bold transition-all"
-          style={{ borderColor: '#E5E7EB', color: '#9CA3AF', background: '#fff', border: '2px dashed #E5E7EB' }}
+          style={{ borderColor: 'var(--border)', color: 'var(--text-light)', background: 'var(--surface)', border: '2px dashed var(--border)' }}
         >
           + Add more items
         </button>
 
-        {/* Order Summary */}
         <div
-          className="rounded-2xl p-5 space-y-3 bg-white border border-neutral-100"
+          className="rounded-2xl p-5 space-y-3 bg-white border border-neutral-100 shadow-sm"
         >
           <h3 className="font-semibold text-sm text-neutral-900">Order Summary</h3>
 
@@ -131,14 +124,14 @@ export default function CartPage() {
             ['Tax (5%)', fmt(tax)],
           ].map(([label, value]) => (
             <div key={label} className="flex justify-between text-sm">
-              <span style={{ color: '#6B7280' }}>{label}</span>
+              <span style={{ color: 'var(--text-muted)' }}>{label}</span>
               <span className="font-semibold text-neutral-900">{value}</span>
             </div>
           ))}
 
           <div
             className="h-px mx-0"
-            style={{ background: '#F3F4F6' }}
+            style={{ background: 'var(--surface-2)' }}
           />
 
           <div className="flex justify-between">
@@ -148,10 +141,9 @@ export default function CartPage() {
         </div>
       </div>
 
-      {/* Fixed CTA */}
       <div
-        className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom"
-        style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E5E7EB' }}
+        className="fixed bottom-0 left-0 right-0 px-4 py-4 safe-bottom"
+        style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid var(--border)' }}
       >
         <button
           onClick={() => navigate(`/${slug}/checkout`)}

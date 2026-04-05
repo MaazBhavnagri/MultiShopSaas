@@ -26,7 +26,6 @@ export default function AdminLayout() {
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: 'var(--bg)' }}>
-      {/* Sidebar */}
       <aside
         className={`
           fixed inset-y-0 left-0 z-50 w-60 flex flex-col transition-transform duration-200
@@ -35,7 +34,6 @@ export default function AdminLayout() {
         `}
         style={{ background: 'var(--surface)', borderRight: '1px solid var(--border)' }}
       >
-        {/* Logo */}
         <div className="px-5 py-5 flex items-center justify-between border-b border-neutral-200" style={{ borderColor: 'var(--border)' }}>
           <div className="flex items-center gap-3">
             <div
@@ -56,7 +54,6 @@ export default function AdminLayout() {
           </button>
         </div>
 
-        {/* Nav */}
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV.map(({ to, icon: Icon, label }) => (
             <NavLink
@@ -82,7 +79,6 @@ export default function AdminLayout() {
           ))}
         </nav>
 
-        {/* Logout */}
         <div className="p-3 border-t border-neutral-200" style={{ borderColor: 'var(--border)' }}>
           <button
             onClick={handleLogout}
@@ -94,7 +90,6 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/20 lg:hidden"
@@ -102,11 +97,9 @@ export default function AdminLayout() {
         />
       )}
 
-      {/* Main */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Top bar (mobile) */}
         <header
-          className="lg:hidden flex items-center gap-3 px-6 py-4 bg-white border-b border-neutral-200"
+          className="lg:hidden flex items-center gap-3 px-4 py-4 bg-white border-b border-neutral-200"
           style={{ borderColor: 'var(--border)' }}
         >
           <button onClick={() => setSidebarOpen(true)} className="text-neutral-700 hover:text-neutral-900 transition-colors">

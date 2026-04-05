@@ -21,7 +21,7 @@ export default function OrderConfirmed() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#F8FAFC' }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg)' }}>
         <Spinner size={32} />
       </div>
     );
@@ -30,11 +30,9 @@ export default function OrderConfirmed() {
   return (
     <div
       className="min-h-screen flex flex-col justify-between"
-      style={{ background: '#F8FAFC', paddingBottom: 32 }}
+      style={{ background: 'var(--bg)', paddingBottom: 32 }}
     >
-      {/* Top section */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
-        {/* Success circle */}
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-16 text-center">
         <div
           className="w-24 h-24 rounded-full flex items-center justify-center mb-8 shadow-lg"
           style={{ background: '#ECFDF5' }}
@@ -49,10 +47,9 @@ export default function OrderConfirmed() {
           Show your token number when collecting your order.
         </p>
 
-        {/* Token number — premium presentation */}
         <div
           className="w-full max-w-xs py-10 rounded-3xl flex flex-col items-center shadow-lg"
-          style={{ background: '#fff', border: `3px solid var(--shop-primary)` }}
+          style={{ background: 'var(--surface)', border: `3px solid var(--shop-primary)` }}
         >
           <p className="text-xs font-black uppercase tracking-widest mb-3 text-neutral-500">
             Token Number
@@ -68,9 +65,8 @@ export default function OrderConfirmed() {
           </p>
         </div>
 
-        {/* Quick summary */}
         <div
-          className="w-full max-w-xs mt-6 rounded-2xl overflow-hidden bg-white border border-neutral-100"
+          className="w-full max-w-xs mt-6 rounded-2xl overflow-hidden bg-white border border-neutral-100 shadow-sm"
         >
           {[
             ['Payment', order?.payment_method === 'counter' ? 'Pay at Counter' : '✅ Paid Online'],
@@ -80,7 +76,7 @@ export default function OrderConfirmed() {
             <div
               key={label}
               className="flex justify-between items-center px-5 py-3.5 text-sm font-medium"
-              style={idx < arr.length - 1 ? { borderBottom: '1px solid #F3F4F6' } : {}}
+              style={idx < arr.length - 1 ? { borderBottom: '1px solid var(--surface-2)' } : {}}
             >
               <span className="text-neutral-600">{label}</span>
               <span className="font-bold text-neutral-900">{value}</span>
@@ -89,8 +85,7 @@ export default function OrderConfirmed() {
         </div>
       </div>
 
-      {/* Bottom CTA */}
-      <div className="px-6 space-y-3">
+      <div className="px-4 space-y-3">
         <button
           onClick={() => navigate(`/${slug}/track/${orderId}`)}
           className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95"
