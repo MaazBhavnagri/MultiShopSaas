@@ -144,32 +144,32 @@ export default function CheckoutPage() {
 
           {/* Delivery Info */}
           <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+            <div className="px-5 py-3 border-b border-neutral-100 bg-neutral-50">
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Your Details</p>
             </div>
-            <div className="p-5 space-y-4">
+            <div className="p-4 space-y-3">
               {/* Name */}
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-bold mb-2 text-neutral-700 uppercase tracking-wide">
+                <label className="flex items-center gap-1.5 text-xs font-bold mb-1.5 text-neutral-700 uppercase tracking-wide">
                   <User size={12} /> Full Name
                 </label>
                 <input
                   {...register('customer_name')}
                   placeholder="Enter your name"
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border-1.5 border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
+                  className="w-full px-4 py-2.5 rounded-xl text-sm outline-none transition-all bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
                   style={{
                     borderColor: errors.customer_name ? '#EF4444' : '#E5E7EB',
                   }}
                 />
                 {errors.customer_name && (
-                  <p className="flex items-center gap-1 text-xs mt-2 text-red-600 font-semibold">
+                  <p className="flex items-center gap-1 text-xs mt-1.5 text-red-600 font-semibold">
                     <AlertCircle size={12} /> {errors.customer_name.message}
                   </p>
                 )}
               </div>
               {/* Phone */}
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-bold mb-2 text-neutral-700 uppercase tracking-wide">
+                <label className="flex items-center gap-1.5 text-xs font-bold mb-1.5 text-neutral-700 uppercase tracking-wide">
                   <Phone size={12} /> Mobile Number
                 </label>
                 <input
@@ -178,13 +178,13 @@ export default function CheckoutPage() {
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all bg-neutral-50 border-1.5 border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
+                  className="w-full px-4 py-2.5 rounded-xl text-sm outline-none transition-all bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 font-medium"
                   style={{
                     borderColor: errors.customer_phone ? '#EF4444' : '#E5E7EB',
                   }}
                 />
                 {errors.customer_phone && (
-                  <p className="flex items-center gap-1 text-xs mt-2 text-red-600 font-semibold">
+                  <p className="flex items-center gap-1 text-xs mt-1.5 text-red-600 font-semibold">
                     <AlertCircle size={12} /> {errors.customer_phone.message}
                   </p>
                 )}
@@ -194,10 +194,10 @@ export default function CheckoutPage() {
 
           {/* Payment Method */}
           <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+            <div className="px-5 py-3 border-b border-neutral-100 bg-neutral-50">
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Payment Method</p>
             </div>
-            <div className="p-4 space-y-3">
+            <div className="p-3 space-y-2">
               {PAYMENT_OPTIONS.map((opt) => (
                 <PaymentCard
                   key={opt.value}
@@ -206,59 +206,48 @@ export default function CheckoutPage() {
                   onSelect={(v) => setValue('payment_method', v)}
                 />
               ))}
-              <button
-                type="button"
-                className="w-full flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all"
-                style={{ color: 'var(--shop-primary)', background: 'var(--shop-primary-12)' }}
-              >
-                <Plus size={15} /> Add Payment Method
-              </button>
             </div>
           </div>
 
           {/* Delivery address (pickup note) */}
-          <div
-            className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-neutral-100"
-          >
+          <div className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-neutral-100">
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold shadow-sm"
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm"
               style={{ background: 'var(--shop-primary-12)', color: 'var(--shop-primary)' }}
             >
-              <MapPin size={17} strokeWidth={2.5} />
+              <MapPin size={16} strokeWidth={2.5} />
             </div>
             <div>
               <p className="font-bold text-sm text-neutral-900">Pickup at {shop?.name}</p>
-              <p className="text-xs mt-1 text-neutral-600">
-                {shop?.address || 'Show your token number to collect'}
-              </p>
+              <p className="text-xs mt-0.5 text-neutral-600">Show your token number to collect</p>
             </div>
           </div>
 
           {/* Order Summary */}
           <div className="rounded-2xl overflow-hidden bg-white border border-neutral-100">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-neutral-50">
+            <div className="px-5 py-3 border-b border-neutral-100 bg-neutral-50">
               <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Order Summary</p>
             </div>
-            <div className="p-5 space-y-3">
+            <div className="p-4 space-y-2.5">
               {items.map((item) => (
-                <div key={`${item.menu_item_id}_${item.variant}`} className="flex justify-between text-sm font-medium">
-                  <span className="text-neutral-600">
+                <div key={`${item.menu_item_id}_${item.variant}`} className="flex justify-between text-xs font-medium">
+                  <span className="text-neutral-600 line-clamp-2">
                     {item.name}{item.variant ? ` (${item.variant})` : ''} × {item.quantity}
                   </span>
-                  <span className="text-neutral-900">{fmt(item.unit_price * item.quantity)}</span>
+                  <span className="text-neutral-900 font-semibold flex-shrink-0 ml-2">{fmt(item.unit_price * item.quantity)}</span>
                 </div>
               ))}
               <div className="h-px bg-neutral-100" />
               {[['Sub Total', fmt(subtotal)], ['Tax (5%)', fmt(tax)]].map(([l, v]) => (
-                <div key={l} className="flex justify-between text-sm">
+                <div key={l} className="flex justify-between text-xs">
                   <span className="text-neutral-600">{l}</span>
                   <span className="font-semibold text-neutral-900">{v}</span>
                 </div>
               ))}
               <div className="h-px bg-neutral-100" />
               <div className="flex justify-between">
-                <span className="font-bold text-sm text-neutral-900">Total Amount</span>
-                <span className="font-black text-base" style={{ color: 'var(--shop-primary)' }}>{fmt(total)}</span>
+                <span className="font-bold text-xs text-neutral-900">Total</span>
+                <span className="font-black text-sm" style={{ color: 'var(--shop-primary)' }}>{fmt(total)}</span>
               </div>
             </div>
           </div>
@@ -266,13 +255,13 @@ export default function CheckoutPage() {
 
         {/* Pay Now CTA */}
         <div
-          className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom"
+          className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom z-40"
           style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E5E7EB' }}
         >
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-4 rounded-2xl font-bold text-white text-base shadow-lg hover:shadow-xl flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-60"
+            className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95 disabled:opacity-60"
             style={{ background: '#1F2937' }}
           >
             {submitting && <Spinner size={18} />}
