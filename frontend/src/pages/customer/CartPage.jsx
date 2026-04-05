@@ -8,14 +8,9 @@ function CartItem({ item }) {
   const { updateQuantity, removeItem } = useCartStore();
 
   return (
-    <div
-      className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-neutral-100 hover:border-neutral-200 transition-all"
-    >
+    <div className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-neutral-100 hover:shadow-md transition-all">
       {/* Thumbnail */}
-      <div
-        className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center font-bold text-2xl"
-        style={{ background: '#F3F4F6' }}
-      >
+      <div className="w-[72px] h-[72px] rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center font-bold text-2xl bg-neutral-100">
         {item.image_url ? (
           <img src={item.image_url} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
         ) : (
@@ -25,35 +20,31 @@ function CartItem({ item }) {
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className="font-semibold text-sm leading-tight text-neutral-900">{item.name}</p>
+        <p className="font-semibold text-sm text-neutral-900 line-clamp-2">{item.name}</p>
         {item.variant && (
-          <p className="text-xs mt-1 text-neutral-500 font-medium">{item.variant}</p>
+          <p className="text-xs mt-0.5 text-neutral-500 font-medium">{item.variant}</p>
         )}
-        <p className="font-black text-base mt-2 text-primary">
-          {fmt(item.unit_price * item.quantity)}
-        </p>
+        <p className="font-black text-base mt-1 text-primary">{fmt(item.unit_price * item.quantity)}</p>
       </div>
 
       {/* Qty controls */}
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-1 flex-shrink-0 bg-neutral-100 rounded-lg p-1 border border-neutral-200">
         <button
           onClick={() => {
             if (item.quantity <= 1) removeItem(item.menu_item_id, item.variant);
             else updateQuantity(item.menu_item_id, item.variant, item.quantity - 1);
           }}
-          className="w-8 h-8 rounded-lg flex items-center justify-center transition-all bg-neutral-100 border border-neutral-200 text-neutral-800 hover:bg-neutral-200 active:scale-95 font-bold"
+          className="w-7 h-7 rounded-md flex items-center justify-center transition-all bg-white text-neutral-800 hover:bg-neutral-200 active:scale-95 font-bold"
         >
-          <Minus size={12} strokeWidth={3} />
+          <Minus size={11} strokeWidth={3} />
         </button>
-        <span className="font-black text-sm w-5 text-center text-neutral-900">
-          {item.quantity}
-        </span>
+        <span className="font-black text-xs w-4 text-center text-neutral-900">{item.quantity}</span>
         <button
           onClick={() => updateQuantity(item.menu_item_id, item.variant, item.quantity + 1)}
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-white transition-all active:scale-95 font-bold shadow-sm"
+          className="w-7 h-7 rounded-md flex items-center justify-center text-white transition-all active:scale-95 font-bold"
           style={{ background: 'var(--shop-primary)' }}
         >
-          <Plus size={12} strokeWidth={3} />
+          <Plus size={11} strokeWidth={3} />
         </button>
       </div>
     </div>
@@ -66,31 +57,22 @@ export default function CartPage() {
   const { items, getTotalAmount, getTotalItems, clearCart } = useCartStore();
 
   if (items.length === 0) {
-  return (
-    <div
-      className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center"
-      style={{ background: '#F8FAFC' }}
-    >
-      <div
-        className="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 bg-gradient-to-br from-neutral-100 to-neutral-200"
-      >
-        <ShoppingBag size={48} style={{ color: '#9CA3AF' }} />
+    return (
+      <div className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center" style={{ background: '#F8FAFC' }}>
+        <div className="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 bg-gradient-to-br from-neutral-100 to-neutral-200">
+          <ShoppingBag size={48} style={{ color: '#9CA3AF' }} />
+        </div>
+        <h2 className="font-display font-black text-2xl mb-2 text-neutral-900">Your cart is empty</h2>
+        <p className="text-sm mb-8 text-neutral-500 font-medium max-w-xs">Add something delicious to get started</p>
+        <button
+          onClick={() => navigate(`/${slug}`)}
+          className="px-8 py-3.5 rounded-2xl font-bold text-white text-sm shadow-lg hover:shadow-xl transition-all active:scale-95"
+          style={{ background: 'var(--shop-primary)' }}
+        >
+          Browse Menu
+        </button>
       </div>
-      <h2 className="font-display font-black text-2xl mb-2 text-neutral-900">
-        Your cart is empty
-      </h2>
-      <p className="text-sm mb-8 text-neutral-500 font-medium max-w-xs">
-        Add something delicious to get started
-      </p>
-      <button
-        onClick={() => navigate(`/${slug}`)}
-        className="px-8 py-3.5 rounded-xl font-bold text-white text-sm shadow-lg hover:shadow-xl transition-all active:scale-95"
-        style={{ background: 'var(--shop-primary)' }}
-      >
-        Browse Menu
-      </button>
-    </div>
-  );
+    );
   }
 
   const subtotal = getTotalAmount();
@@ -100,7 +82,6 @@ export default function CartPage() {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 140 }}>
       <div className="px-6 pt-6 space-y-4 max-w-xl mx-auto">
-
         <h1 className="font-display font-black text-2xl text-neutral-900">Your Cart</h1>
 
         {/* Items */}
@@ -120,9 +101,7 @@ export default function CartPage() {
         </button>
 
         {/* Order Summary */}
-        <div
-          className="rounded-2xl p-5 space-y-3 bg-white border border-neutral-100"
-        >
+        <div className="rounded-2xl p-5 space-y-3 bg-white border border-neutral-100">
           <h3 className="font-semibold text-sm text-neutral-900">Order Summary</h3>
 
           {[
@@ -136,10 +115,7 @@ export default function CartPage() {
             </div>
           ))}
 
-          <div
-            className="h-px mx-0"
-            style={{ background: '#F3F4F6' }}
-          />
+          <div className="h-px mx-0" style={{ background: '#F3F4F6' }} />
 
           <div className="flex justify-between">
             <span className="font-bold text-sm text-neutral-900">Total Amount</span>
@@ -150,7 +126,7 @@ export default function CartPage() {
 
       {/* Fixed CTA */}
       <div
-        className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom"
+        className="fixed bottom-0 left-0 right-0 px-6 py-4 safe-bottom z-40"
         style={{ background: 'rgba(248,250,252,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E5E7EB' }}
       >
         <button

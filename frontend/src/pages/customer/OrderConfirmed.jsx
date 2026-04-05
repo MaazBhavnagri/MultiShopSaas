@@ -28,50 +28,31 @@ export default function OrderConfirmed() {
   }
 
   return (
-    <div
-      className="min-h-screen flex flex-col justify-between"
-      style={{ background: '#F8FAFC', paddingBottom: 32 }}
-    >
+    <div className="min-h-screen flex flex-col justify-between" style={{ background: '#F8FAFC', paddingBottom: 32 }}>
       {/* Top section */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
-        {/* Success circle */}
-        <div
-          className="w-24 h-24 rounded-full flex items-center justify-center mb-8 shadow-lg"
-          style={{ background: '#ECFDF5' }}
-        >
-          <CheckCircle size={52} style={{ color: '#10B981' }} strokeWidth={1.5} />
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
+        {/* Success circle with animation */}
+        <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6 shadow-lg animate-pulse" style={{ background: '#ECFDF5' }}>
+          <CheckCircle size={48} style={{ color: '#10B981' }} strokeWidth={1.5} />
         </div>
 
-        <h1 className="font-display font-black text-3xl mb-3 text-neutral-900">
-          Order Placed! 🎉
-        </h1>
-        <p className="text-base text-neutral-600 font-medium mb-10">
-          Show your token number when collecting your order.
-        </p>
+        <h1 className="font-display font-black text-3xl mb-2 text-neutral-900">Order Placed!</h1>
+        <p className="text-sm text-neutral-600 font-medium mb-8">Show your token number when collecting your order.</p>
 
         {/* Token number — premium presentation */}
         <div
-          className="w-full max-w-xs py-10 rounded-3xl flex flex-col items-center shadow-lg"
-          style={{ background: '#fff', border: `3px solid var(--shop-primary)` }}
+          className="w-full max-w-xs py-8 rounded-2xl flex flex-col items-center shadow-lg"
+          style={{ background: '#fff', border: `2px solid var(--shop-primary)` }}
         >
-          <p className="text-xs font-black uppercase tracking-widest mb-3 text-neutral-500">
-            Token Number
-          </p>
-          <p
-            className="font-display font-black leading-none"
-            style={{ fontSize: 96, color: 'var(--shop-primary)' }}
-          >
+          <p className="text-xs font-black uppercase tracking-wider mb-2 text-neutral-500">Token Number</p>
+          <p className="font-display font-black leading-none" style={{ fontSize: 80, color: 'var(--shop-primary)' }}>
             #{String(order?.token_number ?? 0).padStart(3, '0')}
           </p>
-          <p className="font-bold mt-4 text-base text-neutral-900">
-            {order?.customer_name}
-          </p>
+          <p className="font-bold mt-3 text-sm text-neutral-900">{order?.customer_name}</p>
         </div>
 
         {/* Quick summary */}
-        <div
-          className="w-full max-w-xs mt-6 rounded-2xl overflow-hidden bg-white border border-neutral-100"
-        >
+        <div className="w-full max-w-xs mt-5 rounded-2xl overflow-hidden bg-white border border-neutral-100">
           {[
             ['Payment', order?.payment_method === 'counter' ? 'Pay at Counter' : '✅ Paid Online'],
             ['Total', fmt(order?.total_amount)],
@@ -79,7 +60,7 @@ export default function OrderConfirmed() {
           ].map(([label, value], idx, arr) => (
             <div
               key={label}
-              className="flex justify-between items-center px-5 py-3.5 text-sm font-medium"
+              className="flex justify-between items-center px-4 py-3 text-xs font-medium"
               style={idx < arr.length - 1 ? { borderBottom: '1px solid #F3F4F6' } : {}}
             >
               <span className="text-neutral-600">{label}</span>
@@ -90,18 +71,18 @@ export default function OrderConfirmed() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="px-6 space-y-3">
+      <div className="px-6 space-y-2">
         <button
           onClick={() => navigate(`/${slug}/track/${orderId}`)}
-          className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95"
+          className="w-full py-3.5 rounded-2xl font-bold text-white text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95"
           style={{ background: '#1F2937' }}
         >
-          <Clock size={18} strokeWidth={2} />
+          <Clock size={16} strokeWidth={2} />
           Track My Order
         </button>
         <button
           onClick={() => navigate(`/${slug}`)}
-          className="w-full py-3.5 rounded-2xl font-bold text-base text-neutral-600 bg-white border border-neutral-200 hover:border-neutral-300 transition-all active:scale-95"
+          className="w-full py-3 rounded-2xl font-bold text-sm text-neutral-600 bg-white border border-neutral-200 hover:border-neutral-300 transition-all active:scale-95"
         >
           Back to Menu
         </button>
